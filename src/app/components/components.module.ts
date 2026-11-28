@@ -11,6 +11,7 @@ import { SharedModule } from '../shared/shared.module';
 import { ModalInstruccionesComponent } from './modal-instrucciones/modal-instrucciones.component';
 import { CitaCardComponent } from './cita-card/cita-card.component';
 import { ModalInicialComponent } from './modal-inicial/modal-inicial.component';
+import { VideoLlamadaSalaComponent } from './video-llamada-sala/video-llamada-sala.component';
 
 
 
@@ -22,7 +23,8 @@ import { ModalInicialComponent } from './modal-inicial/modal-inicial.component';
         SignosvitalesComponent,
         ModalInstruccionesComponent,
         CitaCardComponent,
-        ModalInicialComponent
+        ModalInicialComponent,
+        VideoLlamadaSalaComponent
     ],
     exports: [
         GridHomeComponent,
@@ -32,7 +34,8 @@ import { ModalInicialComponent } from './modal-inicial/modal-inicial.component';
         SignosvitalesComponent,
         ModalInstruccionesComponent,
         CitaCardComponent,
-        ModalInicialComponent
+        ModalInicialComponent,
+        VideoLlamadaSalaComponent
     ], imports: [
         CommonModule,
         RouterModule,

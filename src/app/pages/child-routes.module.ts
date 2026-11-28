@@ -12,6 +12,7 @@ import { LegalComponent } from './legal/legal.component';
 import { LoginComponent } from '../auth/login/login.component';
 import { PresupuestosComponent } from './presupuestos/presupuestos.component';
 import { NotificacionesComponent } from './notificaciones/notificaciones.component';
+import { SalaTeleconsultaComponent } from './sala-teleconsulta/sala-teleconsulta.component';
 
 //pages
 
@@ -37,6 +38,9 @@ const childRoutes: Routes = [
   },
   {
     path: 'detalle-cita/:id', component: DetallecitaComponent
+  },
+  {
+    path: 'sala-teleconsulta/:id', component: SalaTeleconsultaComponent
   },
   {
     path: 'pagar/:id', component: PagarComponent

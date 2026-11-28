@@ -101,4 +101,10 @@ export class AppointmentService {
     let URL = url_servicios+"/laboratory/showByAppointments/"+appointment_id;
     return this.http.get(URL,{headers:headers});
   }
+
+  verificarCita(appointment_id: any) {
+  let headers = new HttpHeaders({ 'Authorization': 'Bearer ' + this.authService.token });
+  let URL = `${url_servicios}/appointment-atention/paciente/citas/${appointment_id}/verificar-sala`;
+  return this.http.get(URL, { headers: headers });
+}
 }

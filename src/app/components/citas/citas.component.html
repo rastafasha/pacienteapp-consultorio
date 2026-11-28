@@ -18,13 +18,27 @@
 
             <!-- Banner decorativo superior con degradado morado Klyntic -->
             <div class="card-top-gradient-banner">
-                <!-- Badge flotante de confirmación -->
-                <span class="confirmation-badge"
-                    [ngClass]="appoitment.confimation === 2 ? 'badge-confirmed' : 'badge-pending'">
+                <div class="top-badges-group">
+                    
+                    <!-- Badge de Modalidad (Online / Presencial) -->
+                    @if (appoitment?.modalidad === 'online') {
+                    <span class="modality-badge badge-online">
+                        <i class="fa fa-video-camera"></i> Online
+                    </span>
+                    } @else {
+                    <span class="modality-badge badge-presencial">
+                        <i class="fa fa-hospital-o"></i> Presencial
+                    </span>
+                    }
+
+                    <!-- Badge de Confirmación (el que ya tenías) -->
+                    <span class="confirmation-badge" [ngClass]="appoitment.confimation === 2 ? 'badge-confirmed' : 'badge-pending'">
                     <i class="fa" [ngClass]="appoitment.confimation === 2 ? 'fa-check-circle' : 'fa-clock-o'"></i>
                     {{ appoitment.confimation === 2 ? 'Confirmada' : 'Por Confirmar' }}
-                </span>
-            </div>
+                    </span>
+
+                </div>
+                </div>
 
             <!-- Contenido de la Ficha Médica -->
             <div class="card-main-content">

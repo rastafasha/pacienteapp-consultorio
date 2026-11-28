@@ -14,6 +14,8 @@ export class User {
     n_doc: number = 0;
     created_at: string = "";
     image: string = "";
+    acepta_teleconsulta:string;
+    precio_teleconsulta:string;
     role?: 'SUPERADMIN' | 'ADMIN' | 'MEMBER' | 'GUEST';
 
 
