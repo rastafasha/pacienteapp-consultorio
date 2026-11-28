@@ -141,13 +141,19 @@
       </div>
 
     </div>
-    @if (appointment_selected?.modalidad === 'online' && (appointment_selected?.confimation === 2 ||
-    appointment_selected?.status === 2)) {
-    <button type="button" class="btn-ticket btn-online w-100"
-      [routerLink]="['/app/sala-teleconsulta', appointment_selected.id]">
-      <i class="fa fa-video-camera"></i> Entrar a Sala
-    </button>
-    }
+    <!-- 1. Entrar a Sala: Solo si está confirmada y aún no ha sido atendida (status === 1) -->
+@if (appointment_selected?.modalidad === 'online' && appointment_selected?.confimation === 2 && appointment_selected?.status === 1) {
+  <button type="button" class="btn-ticket btn-online w-100"
+    [routerLink]="['/app/sala-teleconsulta', appointment_selected.id]">
+    <i class="fa fa-video-camera"></i> Entrar a Sala
+  </button>
+}
+
+<!-- 2. Reproductor de Grabación: Solo cuando la consulta ya fue atendida (status === 2) -->
+@if (appointment_selected?.modalidad === 'online' && appointment_selected?.status === 2) {
+  <app-reproductor-consulta [appointmentId]="appointment_selected.id"></app-reproductor-consulta>
+}
+   
 
     <!-- 🚀 ÁREA DE BOTONES DE ACCIÓN (PIE DEL TICKET) -->
     <!-- <div class="ticket-actions-area">

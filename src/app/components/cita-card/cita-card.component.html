@@ -82,7 +82,7 @@
         <div class="d-flex justify-content-between align-items-center w-100 mb-3">
           <span class="text-muted small fw-semibold text-uppercase">Modalidad</span>
 
-          @if (appointment?.modalidad === 'online') {
+          @if (appointment?.modalidad === 'online' ) {
           <span class="badge bg-success-subtle text-success border border-success px-3 py-1 rounded-pill">
             <i class="fa fa-video-camera me-1"></i> Online
           </span>
@@ -93,16 +93,29 @@
           }
         </div>
 
+
+
         <!-- Fila 2: Botón ancho completo con bordes redondeados -->
-        @if (appointment?.modalidad === 'online' && appointment.status_pay === 2 && (appointment.confimation === 2 ||
-        appointment.status === 2)) {
-        <button type="button"
-          class="btn btn-success w-100 py-2 rounded-pill fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
-          [routerLink]="['/app/sala-teleconsulta', appointment.id]">
-          <i class="fa fa-video-camera"></i>
-          <span>Entrar a Sala de Teleconsulta</span>
-        </button>
-        }
+        <!-- 1. Entrar a Sala: Solo si es online, está confirmada y AÚN NO ha sido atendida (status === 1) -->
+@if (appointment?.modalidad === 'online' && appointment.status_pay === 2 && appointment.confimation === 2 && appointment.status === 1) {
+  <button type="button"
+    class="btn btn-success w-100 py-2 rounded-pill fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
+    [routerLink]="['/app/sala-teleconsulta', appointment.id]">
+    <i class="fa fa-video-camera"></i>
+    <span>Entrar a Sala de Teleconsulta</span>
+  </button>
+}
+
+<!-- 2. Ver Detalles / Grabación: Cuando ya fue atendida (status === 2) -->
+@if (appointment?.modalidad === 'online' && appointment.status === 2) {
+  <button type="button"
+    class="btn btn-outline-success w-100 py-2 rounded-pill fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 mt-2"
+    [routerLink]="['/app/detalle-cita', appointment.id]">
+    <i class="fa fa-film"></i>
+    <span>Ver Detalles y Grabación</span>
+    <i class="fa fa-chevron-right"></i>
+  </button>
+}
 
       </div>
 

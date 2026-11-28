@@ -12,6 +12,7 @@ import { ModalInstruccionesComponent } from './modal-instrucciones/modal-instruc
 import { CitaCardComponent } from './cita-card/cita-card.component';
 import { ModalInicialComponent } from './modal-inicial/modal-inicial.component';
 import { VideoLlamadaSalaComponent } from './video-llamada-sala/video-llamada-sala.component';
+import { ReproductorConsultaComponent } from './reproductor-consulta/reproductor-consulta.component';
 
 
 
@@ -24,7 +25,8 @@ import { VideoLlamadaSalaComponent } from './video-llamada-sala/video-llamada-sa
         ModalInstruccionesComponent,
         CitaCardComponent,
         ModalInicialComponent,
-        VideoLlamadaSalaComponent
+        VideoLlamadaSalaComponent,
+        ReproductorConsultaComponent
     ],
     exports: [
         GridHomeComponent,
@@ -35,7 +37,8 @@ import { VideoLlamadaSalaComponent } from './video-llamada-sala/video-llamada-sa
         ModalInstruccionesComponent,
         CitaCardComponent,
         ModalInicialComponent,
-        VideoLlamadaSalaComponent
+        VideoLlamadaSalaComponent,
+        ReproductorConsultaComponent
     ], imports: [
         CommonModule,
         RouterModule,

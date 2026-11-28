@@ -1,7 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Room, RoomEvent, Track, RemoteTrack, LocalVideoTrack, createLocalTracks } from 'livekit-client';
 import { environment } from '../../environments/environment';
+import { Observable } from 'rxjs';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -9,8 +11,11 @@ import { environment } from '../../environments/environment';
 export class TeleconsultaService {
 
   private http = inject(HttpClient);
+  private authService = inject(AuthService);
+
   private room: Room | null = null;
   private nodeUrl = environment.backend_node;
+  private apiUrl = environment.url_servicios;
 
   // Signals reactivos de Angular 19
   remoteVideoTrack = signal<RemoteTrack | null>(null);
@@ -105,5 +110,13 @@ export class TeleconsultaService {
     this.localVideoTrack.set(null);
     this.remoteVideoTrack.set(null);
     this.conectado.set(false);
+  }
+
+  obtenerGrabacion(appointmentId: string | number): Observable<any> {
+    const headers = new HttpHeaders({ 'Authorization': 'Bearer ' + this.authService.token });
+    return this.http.get<any>(
+      `${this.apiUrl}/teleconsultas/${appointmentId}/grabacion`,
+      { headers }
+    );
   }
 }
