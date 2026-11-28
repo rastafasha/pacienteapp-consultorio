@@ -20,6 +20,7 @@ import { LegalComponent } from './legal/legal.component';
 import { PresupuestosComponent } from './presupuestos/presupuestos.component';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { NotificacionesComponent } from './notificaciones/notificaciones.component';
+import { SalaTeleconsultaComponent } from './sala-teleconsulta/sala-teleconsulta.component';
 
 
 @NgModule({ declarations: [
@@ -35,7 +36,8 @@ import { NotificacionesComponent } from './notificaciones/notificaciones.compone
         AyudaComponent,
         LegalComponent,
         PresupuestosComponent,
-        NotificacionesComponent
+        NotificacionesComponent,
+        SalaTeleconsultaComponent
     ],
     exports: [
         HomeComponent,
@@ -50,7 +52,8 @@ import { NotificacionesComponent } from './notificaciones/notificaciones.compone
         AyudaComponent,
         LegalComponent,
         PresupuestosComponent,
-        NotificacionesComponent
+        NotificacionesComponent,
+        SalaTeleconsultaComponent
     ], imports: [
         CommonModule,
         FormsModule,

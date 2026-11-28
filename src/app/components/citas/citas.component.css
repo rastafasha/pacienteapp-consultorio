@@ -71,19 +71,34 @@
   padding: 10px;
 }
 
-.confirmation-badge {
+.top-badges-group {
   position: absolute;
   top: 10px;
   right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.confirmation-badge,
+.modality-badge {
   font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 3px 10px;
+  padding: 3px 9px;
   border-radius: 50px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
+
 .badge-confirmed { background: #dcfce7; color: #15803d; }
 .badge-pending { background: #fef3c7; color: #d97706; }
+
+/* Colores diferenciados para modalidad */
+.badge-online { background: #e0e7ff; color: #4338ca; }
+.badge-presencial { background: rgba(255, 255, 255, 0.92); color: #475569; }
 
 /* Contenido Interno */
 .card-main-content {

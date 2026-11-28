@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { Appointment } from '../../models/Appointment.model';
 
 @Component({
   selector: 'app-cita-card',
@@ -9,6 +10,6 @@ import { Component, Input } from '@angular/core';
 export class CitaCardComponent {
 
   // 📥 Recibe el objeto individual de la cita (satisface cualquier pestaña)
-  @Input() appointment: any;
+  @Input() appointment: Appointment;
 
 }

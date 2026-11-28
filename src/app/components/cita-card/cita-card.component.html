@@ -1,5 +1,5 @@
 <div class="klyntic-ticket-card" *ngIf="appointment">
-  
+
   <!-- 🩻 CABECERA CON DEGRADADO CORPORATIVO -->
   <div class="ticket-header">
     <span class="status-badge" [ngClass]="{
@@ -12,13 +12,14 @@
         'fa-check-circle': appointment.status === 2 || appointment.confimation === 2, 
         'fa-times-circle': appointment.status === 3
       }"></i>
-      {{ (appointment.status === 2 || appointment.confimation === 2) ? 'Confirmada' : (appointment.status === 3 ? 'Cancelada' : 'Por Confirmar') }}
+      {{ (appointment.status === 2 || appointment.confimation === 2) ? 'Confirmada' : (appointment.status === 3 ?
+      'Cancelada' : 'Por Confirmar') }}
     </span>
   </div>
 
   <!-- 🩺 CUERPO FLOTANTE DEL TICKET -->
   <div class="ticket-body">
-    
+
     <!-- Ficha del Doctor con Avatar Elevado -->
     <div class="doctor-profile-section">
       <div class="avatar-container">
@@ -40,18 +41,24 @@
     <div class="data-grid-container">
       <div class="grid-item">
         <span class="grid-label">Fecha de Consulta</span>
-        <strong class="grid-value"><i class="fa fa-calendar-o"></i> {{ appointment.date_appointment_format ? (appointment.date_appointment_format | date:'dd/MM/yyyy') : appointment.date_appointment }}</strong>
+        <strong class="grid-value"><i class="fa fa-calendar-o"></i> {{ appointment.date_appointment_format ?
+          (appointment.date_appointment_format | date:'dd/MM/yyyy') : appointment.date_appointment }}</strong>
       </div>
       <div class="grid-item text-right">
         <span class="grid-label">Bloque Horario</span>
-        <strong class="grid-value"><i class="fa fa-clock-o"></i> {{ appointment.segment_hour?.format_segment?.hour_start?.slice(0,5) || appointment.format_hour_start?.slice(0,5) }} a {{ appointment.segment_hour?.format_segment?.hour_end?.slice(0,5) || appointment.format_hour_end?.slice(0,5) }}</strong>
+        <strong class="grid-value"><i class="fa fa-clock-o"></i> {{
+          appointment.segment_hour?.format_segment?.hour_start?.slice(0,5) || appointment.format_hour_start?.slice(0,5)
+          }} a {{ appointment.segment_hour?.format_segment?.hour_end?.slice(0,5) ||
+          appointment.format_hour_end?.slice(0,5) }}</strong>
       </div>
-      
+
       <div class="grid-item border-top">
         <span class="grid-label">Costo Cita</span>
         <strong class="grid-value price-highlight">
-          <span *ngIf="appointment.doctor?.moneda === 'PERSONALIZADA'">$p{{ appointment.amount | number:'1.2-2' }}</span>
-          <span *ngIf="appointment.doctor?.moneda !== 'PERSONALIZADA'">{{ appointment.amount | currency: (appointment.doctor?.moneda || 'USD') }}</span>
+          <span *ngIf="appointment.doctor?.moneda === 'PERSONALIZADA'">$p{{ appointment.amount | number:'1.2-2'
+            }}</span>
+          <span *ngIf="appointment.doctor?.moneda !== 'PERSONALIZADA'">{{ appointment.amount | currency:
+            (appointment.doctor?.moneda || 'USD') }}</span>
         </strong>
       </div>
       <div class="grid-item border-top text-center">
@@ -64,14 +71,60 @@
         <span class="grid-label">Monto Deuda</span>
         <strong class="grid-value debt-highlight" [ngClass]="appointment.deuda > 0 ? 'debt-active' : 'debt-clear'">
           <span *ngIf="appointment.doctor?.moneda === 'PERSONALIZADA'">$p{{ appointment.deuda | number:'1.2-2' }}</span>
-          <span *ngIf="appointment.doctor?.moneda !== 'PERSONALIZADA'">{{ appointment.deuda | currency: (appointment.doctor?.moneda || 'USD') }}</span>
+          <span *ngIf="appointment.doctor?.moneda !== 'PERSONALIZADA'">{{ appointment.deuda | currency:
+            (appointment.doctor?.moneda || 'USD') }}</span>
         </strong>
       </div>
+      <!-- grid-column: 1 / -1 hace que cruce las 3 columnas de lado a lado -->
+      <div class="border-top pt-3 mt-2 w-100" style="grid-column: 1 / -1;">
+
+        <!-- Fila 1: Modalidad a la izquierda y badge a la derecha -->
+        <div class="d-flex justify-content-between align-items-center w-100 mb-3">
+          <span class="text-muted small fw-semibold text-uppercase">Modalidad</span>
+
+          @if (appointment?.modalidad === 'online' ) {
+          <span class="badge bg-success-subtle text-success border border-success px-3 py-1 rounded-pill">
+            <i class="fa fa-video-camera me-1"></i> Online
+          </span>
+          } @else {
+          <span class="badge bg-light text-secondary border px-3 py-1 rounded-pill">
+            <i class="fa fa-hospital-o me-1"></i> Presencial
+          </span>
+          }
+        </div>
+
+
+
+        <!-- Fila 2: Botón ancho completo con bordes redondeados -->
+        <!-- 1. Entrar a Sala: Solo si es online, está confirmada y AÚN NO ha sido atendida (status === 1) -->
+@if (appointment?.modalidad === 'online' && appointment.status_pay === 2 && appointment.confimation === 2 && appointment.status === 1) {
+  <button type="button"
+    class="btn btn-success w-100 py-2 rounded-pill fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
+    [routerLink]="['/app/sala-teleconsulta', appointment.id]">
+    <i class="fa fa-video-camera"></i>
+    <span>Entrar a Sala de Teleconsulta</span>
+  </button>
+}
+
+<!-- 2. Ver Detalles / Grabación: Cuando ya fue atendida (status === 2) -->
+@if (appointment?.modalidad === 'online' && appointment.status === 2) {
+  <button type="button"
+    class="btn btn-outline-success w-100 py-2 rounded-pill fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 mt-2"
+    [routerLink]="['/app/detalle-cita', appointment.id]">
+    <i class="fa fa-film"></i>
+    <span>Ver Detalles y Grabación</span>
+    <i class="fa fa-chevron-right"></i>
+  </button>
+}
+
+      </div>
+
+
     </div>
 
     <!-- 🚀 BOTONERA DE ACCIÓN INTERACTIVA (Reportar Pago + Solicitar de Nuevo) -->
     <div class="ticket-actions-area">
-      
+
       <button class="btn-ticket btn-pay"
         *ngIf="appointment.status_pay === 2 && (appointment.confimation === 2 || appointment.status === 2)"
         [routerLink]="['/app/pagar/', appointment.id]">
