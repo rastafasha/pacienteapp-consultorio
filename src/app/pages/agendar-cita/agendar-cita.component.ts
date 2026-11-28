@@ -65,6 +65,8 @@ export class AgendarCitaComponent implements OnInit {
   addresses: DoctorAddress;
   segments: any;
 
+   modalidad: 'presencial' | 'online' = 'presencial';
+
   constructor(
     public appointmentService: AppointmentService,
     public router: Router,
@@ -89,6 +91,18 @@ export class AgendarCitaComponent implements OnInit {
       this.hours = resp.hours;
       this.specialities = resp.specialities;
     });
+  }
+
+  // Helper para saber si el doctor actualmente seleccionado acepta teleconsulta
+  get doctorAceptaOnline(): boolean {
+    const doc = this.DOCTOR_SELECTED?.doctor || this.DOCTOR_SELECTED;
+    return Boolean(Number(doc?.acepta_teleconsulta));
+  }
+
+  // Helper para obtener el precio de teleconsulta del doctor seleccionado
+  get precioTeleconsultaDoctor(): number {
+    const doc = this.DOCTOR_SELECTED?.doctor || this.DOCTOR_SELECTED;
+    return Number(doc?.precio_teleconsulta || 0);
   }
 
   getPrice() {
@@ -119,7 +133,7 @@ export class AgendarCitaComponent implements OnInit {
 
   showSegment(DOCTOR: any) {
     this.DOCTOR_SELECTED = DOCTOR;
-    // 🚀 Sincronización Automática: al pulsar (+), llena la grilla de Supabase sin retrasos
+    this.modalidad = 'presencial'; // Resetea a presencial por defecto
     if (DOCTOR && DOCTOR.segments) {
       this.DOCTOR = DOCTOR.segments;
     }
@@ -184,17 +198,24 @@ export class AgendarCitaComponent implements OnInit {
     const clinicaIdFinal = this.consultorioSelected?.id || this.consultorioSelected?._id || '1';
 
     // 🚀 2. EXTRACCIÓN DE MONTOS CENTRALIZADOS [2]
-    // Prioriza el precio determinado por la especialidad configurada en Laravel [2]
-    const montoFinalCita = this.speciality?.speciality?.price || 
-                           this.speciality?.price || 
-                           this.DOCTOR_SELECTED?.doctor?.precio_cita || 0;
+    const docObj = this.DOCTOR_SELECTED?.doctor || this.DOCTOR_SELECTED;
 
-    const monedaFinalCita = this.DOCTOR_SELECTED?.doctor?.moneda || 'USD';
+    // 🚀 2. EXTRACCIÓN DE MONTOS DINÁMICOS SEGÚN MODALIDAD
+    const montoPresencial = this.speciality?.speciality?.price || 
+                            this.speciality?.price || 
+                            docObj?.precio_cita || 0;
+
+    const montoFinalCita = (this.modalidad === 'online' && docObj?.precio_teleconsulta !== null && docObj?.precio_teleconsulta !== undefined)
+                        ? Number(docObj.precio_teleconsulta)
+                        : Number(montoPresencial);
+
+    const monedaFinalCita = docObj?.moneda || 'USD';
 
     let data = {
       clinica_id: clinicaIdFinal,               // 🔥 ID numérico legítimo enviado a Supabase [2]
       amount: Number(montoFinalCita),           // 🔥 El precio dinámico condicionado [2]
-      moneda: monedaFinalCita,                  
+      moneda: monedaFinalCita, 
+      modalidad: this.modalidad,                 
       doctor_id: this.DOCTOR_SELECTED?.doctor?.id || this.DOCTOR_SELECTED?.id,
       patient_id: this.user_id,
       date_appointment: this.date_appointment,
@@ -213,8 +234,20 @@ export class AgendarCitaComponent implements OnInit {
     console.log('📦 [storeAppointment] Despachando Payload final sanificado:', data);
 
     this.appointmentService.storeAppointment(data).subscribe((resp: any) => {
-      this.toastr.success('¡Éxito!', `La Cita médica se ha creado de forma correcta.`);
-      this.router.navigate(['/app/lista']);
+      const citaCreada = resp.appointment || resp.cita || resp.data;
+      if (this.modalidad === 'online' && citaCreada?.id) {
+        Swal.fire({
+          icon: 'success',
+          title: '¡Cita Online Agendada!',
+          text: 'Tu sala de videollamada ya está reservada. También recibirás el enlace directo por WhatsApp.',
+          confirmButtonText: 'Ir a mis citas'
+        }).then(() => {
+          this.router.navigate(['/app/lista']);
+        });
+      } else {
+        this.toastr.success('¡Éxito!', 'La Cita médica se ha creado de forma correcta.');
+        this.router.navigate(['/app/lista']);
+      }
     });
   }
 
@@ -238,13 +271,13 @@ export class AgendarCitaComponent implements OnInit {
     this.date_appointment = '';
     this.hour = '';
     this.selected_segment_hour = null;
+    this.modalidad = 'presencial'; // Resetea a presencial por defecto
     this.DOCTOR = []; 
     this.selecteDoc = false;
 
     this.specilityie_id = doctorRecibido.speciality_id || doctorRecibido.speciality?.id || 1;
     this.speciality_id = this.specilityie_id;
 
-    // Fija al médico de modo idéntico al showSegment de la tabla
     this.DOCTOR_SELECTED = { 
       id: doctorRecibido.id, 
       doctor: doctorRecibido 

@@ -4,12 +4,12 @@ import { TeleconsultaService } from '../../services/teleconsulta.service';
 
 @Component({
   selector: 'app-video-llamada-sala',
-  standalone:false,
+  standalone: false,
   templateUrl: './video-llamada-sala.component.html',
   styleUrl: './video-llamada-sala.component.scss'
 })
 export class VideoLlamadaSalaComponent {
-public teleconsultaService = inject(TeleconsultaService);
+  public teleconsultaService = inject(TeleconsultaService);
 
   // Inputs como Signals (Angular 19)
   @Input() citaId!: string;

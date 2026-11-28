@@ -1,11 +1,7 @@
 <app-skeleton-loader *ngIf="cargando" [rows]="1" [columns]="3"></app-skeleton-loader>
-
-
-<!-- CONTENEDOR CON DESLIZAMIENTO FLUIDO -->
 <!-- CONTENEDOR CON DESLIZAMIENTO FLUIDO -->
 <div class="categorias-carousel-wrapper" *ngIf="!cargando">
   <div class="otrosCategorias">
-    
     <!-- Píldora estática inicial: "Todas" (Opcional, útil para limpiar filtros en el Home) -->
     <div class="categoria_home" 
          [ngClass]="{'active': especialidadId === null}" 
@@ -21,7 +17,6 @@
       
       <!-- Icono clínico sutil por defecto (Opcional si deseas sumarlo) -->
       <i class="fa fa-stethoscope me-1.5" *ngIf="especialidadId === esp.id" style="font-size: 0.8rem; color: #ffffff; margin-right: 5px;"></i>
-      
       <span>{{ esp.name }}</span>
     </div>
 

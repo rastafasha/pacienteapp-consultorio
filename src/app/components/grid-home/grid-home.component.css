@@ -5,3 +5,15 @@
     width: 80%;
     margin: auto;
 }
+
+/* Botón Entrar a Sala Teleconsulta (Verde Esmeralda Corporativo) */
+.btn-online {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
+.btn-online:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+}
