@@ -43,10 +43,10 @@ export class NotificacionService {
   }
 
   // 🟢 Ajustamos el tipado para que reconozca los roles oficiales del Webhook
-  get currentRole(): 'MEDICO' | 'PACIENTE' {
+  get currentRole(): 'DOCTOR' | 'PACIENTE' {
     const userString = localStorage.getItem('user');
     const userObj = userString ? JSON.parse(userString) : null;
-    return userObj && (userObj.doctor_id || userObj.role === 'MEDICO') ? 'MEDICO' : 'PACIENTE';
+    return userObj && (userObj.doctor_id || userObj.role === 'DOCTOR') ? 'DOCTOR' : 'PACIENTE';
   }
 
   private getOptions() {
@@ -121,7 +121,7 @@ export class NotificacionService {
   private lanzarToastrEnPantalla(notif: Notificacion) {
     let toast;
     const config = { timeOut: 10000, closeButton: true, tapToDismiss: true };
-    const esMedico = this.currentRole === 'MEDICO';
+    const esMedico = this.currentRole === 'DOCTOR';
 
     switch (notif.tipo) {
       case 'CITA_AGENDADA':

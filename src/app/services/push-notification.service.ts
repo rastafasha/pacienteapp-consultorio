@@ -5,6 +5,7 @@ import { BehaviorSubject } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
+import { Capacitor } from '@capacitor/core';
 
 const claveVapidApi = environment.VAPI_KEY_PUBLIC;
 const urlBackend = environment.urlBackedNotification;
@@ -19,16 +20,20 @@ export class PushNotificationService {
   private http = inject(HttpClient);
   public toastr = inject(ToastrService);
   public router = inject(Router);
+
   // Este observable le dirá a cualquier componente si el usuario está suscrito
   public isSubscribed$ = new BehaviorSubject<boolean>(false);
   public isProcessing$ = new BehaviorSubject<boolean>(false);
 
 
-  constructor() {
+  constructor(
+
+  ) {
     this.checkSubscriptionStatus();
     this.checkInitialStatus();
   }
   async checkInitialStatus() {
+    if (Capacitor.isNativePlatform() || !('serviceWorker' in navigator)) return;
     // Verificamos si el navegador ya tiene una suscripción activa
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription();
